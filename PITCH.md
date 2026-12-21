@@ -41,7 +41,7 @@ Synthetic ground truth with injected copiers (2 median-matching +
 - Copier precision **1.00**, recall **1.00** (50 seeds)
 - Injected sybil cluster recovered **8/8**
 - Reproduce: `python3 sentinel.py eval 42 1 2 3 4 5 6 7`
-- Tests: `python3 tests/test_sentinel.py` → 3 passed
+- Tests: `python3 tests/test_sentinel.py` → 7 passed
 
 Known limit, stated plainly: low-support miners occasionally form
 false-positive sybil pairs. Clusters are investigation leads, not proof.
