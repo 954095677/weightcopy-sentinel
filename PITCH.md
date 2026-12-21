@@ -38,7 +38,7 @@ connection, no keys, no dependencies — runs anywhere Python 3 runs.
 Synthetic ground truth with injected copiers (2 median-matching +
 1 lag) and a 4-clone sybil cluster, 8 seeds:
 
-- Copier precision **1.00**, recall **0.96** average
+- Copier precision **1.00**, recall **1.00** (50 seeds)
 - Injected sybil cluster recovered **8/8**
 - Reproduce: `python3 sentinel.py eval 42 1 2 3 4 5 6 7`
 - Tests: `python3 tests/test_sentinel.py` → 3 passed

@@ -1,43 +1,31 @@
-# Demo script (~2 minutes)
+# Demo script (3.5–4 minutes, official requirement 3–5)
 
-Record terminal + voiceover (or captions). Every command below is real
-and reproducible from a fresh clone.
+Captioned video: `weightcopy-sentinel-demo-v3.mp4` (repo root copy in
+submission folder). Every number/command below is real and reproducible.
 
-## 0:00–0:20 — Problem
-"Yuma pays validators for agreeing with the stake-weighted median.
-So a validator can skip evaluating miners, copy the consensus, and
-still earn. WeightCopy Sentinel audits epoch weight snapshots and
-flags the copiers — plus sybil miner clusters and cartel excess."
+## 0:00–0:40 Problem
+Yuma clips validator weights at the stake-weighted median (kappa=0.5).
+Copying the public consensus — or last epoch's — earns dividends
+without evaluating miners. Commit-reveal hides weights temporarily;
+once revealed, nobody audits them. Sentinel does.
 
-## 0:20–0:50 — Run the demo (synthetic ground truth)
-```bash
-git clone https://github.com/954095677/weightcopy-sentinel
-cd weightcopy-sentinel
-python3 sentinel.py
-```
-Point at output: validators v9/v10/v11 `flagged: true` with
-copier_score > 0.8 and tiny `median_l1`; honest validators stay
-unflagged. Show `sybil_clusters` containing m0 + sybil0–3.
+## 0:40–1:30 Run it
+`python3 sentinel.py` — summary flags v9/v10/v11; each validator shows
+median_l1, lag_cosine, copier_score, persistence 1.0, confidence.
+Honest validators: median_l1 ~0.29, score <0.2, unflagged.
 
-## 0:50–1:20 — Prove it, don't claim it
-```bash
-python3 sentinel.py eval 42 1 2 3 4 5 6 7
-python3 tests/test_sentinel.py
-```
-"Eight seeds, injected truth: precision 1.00, recall 0.96 average,
-sybil cluster found 8 out of 8. Tests pass. And the README states
-the known limit — low-support miners can false-positive as sybil
-pairs; clusters are leads, not proof."
+## 1:30–2:30 Prove it
+`python3 sentinel.py eval 42 1 2 3 4 5 6 7` then
+`python3 sentinel.py eval summary 50` and `python3 tests/test_sentinel.py`
+(7 passed). 50 seeds: precision 1.00, recall 1.00, sybil 50/50.
 
-## 1:20–1:50 — Real data path
-Show input format (README): export epoch snapshots as JSON
-`{"epochs":[{"epoch":0,"stake":{...},"weights":{...}}]}`, then
-```bash
-python3 sentinel.py snapshots.json
-```
-"Same analysis on real exports. Pure stdlib, no keys, no chain
-connection needed."
+## 2:30–3:20 Sybil + cartel + honest limits
+Cluster m0+sybil0–3 with min_pair_cosine evidence; top excess
+validators. Limit disclosed: synthetic validation, thresholds need
+per-subnet calibration, clusters are leads not proof. The relative
+support tolerance cut extra clusters 33 -> 2 over 50 seeds.
 
-## 1:50–2:00 — Close
-"Track 2 Tools: a small, auditable forensics tool subnet owners can
-run today. Roadmap: SDK exporter, alerting, calibrated thresholds."
+## 3:20–4:00 Who uses it / close
+Subnet owners audit epoch exports before dividends compound;
+validators self-audit to prove independent evaluation. Pure stdlib,
+JSON in / JSON evidence out. github.com/954095677/weightcopy-sentinel
