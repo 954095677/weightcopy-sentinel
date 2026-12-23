@@ -17,7 +17,7 @@ python3 sentinel.py attacks 20      # attack matrix vs injected truth
 python3 sentinel.py stress 20       # shared-template stress negative control
 python3 sentinel.py convert metagraph.json snapshots.json  # exporter
 python3 sentinel.py --html snapshots.json report.html       # HTML report
-python3 tests/test_sentinel.py      # 22 tests, no pytest needed
+python3 tests/test_sentinel.py      # 24 tests, no pytest needed
 ```
 Input JSON: `{"epochs":[{"epoch":0,"stake":{"v0":1.0},"weights":{"v0":{"m0":0.5}}}]}`
 
@@ -29,7 +29,7 @@ Input JSON: `{"epochs":[{"epoch":0,"stake":{"v0":1.0},"weights":{"v0":{"m0":0.5}
 | Same-template negative control | 0/240 false flags at sigma 0.45/0.25/0.15/0.08 |
 | Shared-template stress, temporal evidence q<0.05 | 0/240 false flags |
 | Sybil clusters, 50 seeds | 50/50 found, 2 extra total |
-| Tests | 22 passed |
+| Tests | 24 passed |
 
 **Limitation, plainly:** validation is synthetic, not real-chain proof.
 Flags are statistical audit evidence with alternative explanations —
@@ -69,6 +69,11 @@ subnet's own exports before acting on a flag.
 - Every flag carries evidence: epochs observed, median-hugging
   persistence, and a confidence tier (low <3 epochs). Clusters ship
   with min pair cosine and are leads, not proof.
+- Graded verdict ladder (`verdict` in JSON/HTML): CLEAR / WATCH /
+  SUSPECT / HIGH-CONFIDENCE, combining score, persistence, epochs
+  observed and temporal FDR q. It grades statistical evidence for
+  investigation priority — the top grade is still not proof of
+  copying, and alternative explanations ship with every flag.
 - Cartel excess: mean overweight vs consensus per validator.
 
 ## Validation (synthetic ground truth)

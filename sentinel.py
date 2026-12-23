@@ -136,6 +136,22 @@ def temporal_evidence(epochs, cons):
     for v in stats: stats[v]["q_value_fdr"]=round(q[v],6)
     return stats
 
+def evidence_grade(flagged, score, persistence, n, temporal):
+    """Graded verdict ladder (Grok round-2 idea, calibrated to the
+    validated subnet-relative signals instead of Grok's uncalibrated
+    lag_advantage>0.05 hard gate, which measured detection 23/120 and
+    failed 3/10 of its own tests on 2026-12-23). CLEAR/WATCH/SUSPECT/
+    HIGH-CONFIDENCE is a statistical-evidence grade, never proof of
+    copying; top grade needs persistence plus either temporal
+    corroboration (FDR q<0.05) or an extreme static pattern."""
+    if not flagged: return "CLEAR"
+    q=(temporal or {}).get("q_value_fdr",1.0)
+    if n>=8 and persistence>=0.5 and score>=0.75 and \
+       (q<0.05 or (score>=0.9 and persistence>=0.8)):
+        return "HIGH-CONFIDENCE"
+    if score>=0.5 or persistence>=0.5 or q<0.05: return "SUSPECT"
+    return "WATCH"
+
 def analyze(data, sybil_cosine=0.999, sybil_rel_tol=0.01, topk=5, max_lag=3):
     validate(data)
     epochs=[clean_epoch(e) for e in sorted(data["epochs"], key=lambda e:e["epoch"])]
@@ -219,6 +235,8 @@ def analyze(data, sybil_cosine=0.999, sybil_rel_tol=0.01, topk=5, max_lag=3):
                     "signal_scores":signals,"dominant_signal":dominant,
                     "copier_score":round(score,4),
                     "flagged": flagged,
+                    "verdict":evidence_grade(flagged,score,
+                        round(flagged_epochs/n,3) if n else 0,n,temporal.get(v,{})),
                     "evidence_tier":("high-confidence investigation" if flagged and n>=8 else
                                      "warning" if flagged else "observe"),
                     "alternative_explanations":["shared template/judge/data source",
@@ -448,7 +466,7 @@ def render_html(report):
           f"<td><div style='background:#eee;width:160px'>"
           f"<div style='background:{color};width:{pct}%;height:14px'></div></div></td>"
           f"<td>{x['copier_score']:.2f}</td><td>{html.escape(x['dominant_signal'])}</td>"
-          f"<td>{html.escape(x['evidence_tier'])}</td>"
+          f"<td>{html.escape(x.get('verdict',x['evidence_tier']))}</td>"
           f"<td>{x['epochs_observed']}</td><td>{x['confidence']}</td></tr>")
     clusters="".join(
         f"<li>{html.escape(', '.join(c))} "

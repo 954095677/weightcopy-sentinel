@@ -123,6 +123,22 @@ def test_temporal_static_consensus_no_wins():
     r=sentinel.analyze({"epochs":epochs})
     assert all(x["temporal_evidence"]["lag_wins"]==0 for x in r["validators"].values())
 
+def test_evidence_grade_ladder():
+    g=sentinel.evidence_grade
+    assert g(False,0.1,0,15,{})=="CLEAR"
+    assert g(True,0.4,0.2,15,{"q_value_fdr":0.5})=="WATCH"
+    assert g(True,0.6,0.2,15,{"q_value_fdr":0.5})=="SUSPECT"
+    assert g(True,0.8,0.6,15,{"q_value_fdr":0.01})=="HIGH-CONFIDENCE"
+    assert g(True,0.95,0.9,15,{"q_value_fdr":0.5})=="HIGH-CONFIDENCE"
+    assert g(True,0.95,0.9,4,{"q_value_fdr":0.01})!="HIGH-CONFIDENCE"
+
+def test_verdicts_in_report():
+    data,_=sentinel.synth(42); r=sentinel.analyze(data)
+    for v in ("v9","v10","v11"):
+        assert r["validators"][v]["verdict"] in ("SUSPECT","HIGH-CONFIDENCE"), v
+    honest=[x for k,x in r["validators"].items() if k not in ("v9","v10","v11")]
+    assert all(x["verdict"]=="CLEAR" for x in honest)
+
 if __name__=="__main__":
     fns=[v for k,v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns: fn()

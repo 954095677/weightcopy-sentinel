@@ -51,7 +51,7 @@ Synthetic ground truth with injected copiers (2 median-matching +
   false flags at each noise level sigma 0.45/0.25/0.15/0.08
 - Reproduce: `python3 sentinel.py eval summary 50` and
   `python3 sentinel.py attacks 20`
-- Tests: `python3 tests/test_sentinel.py` → 22 passed
+- Tests: `python3 tests/test_sentinel.py` → 24 passed
 
 Known limit, stated plainly: low-support miners occasionally form
 false-positive sybil pairs. Clusters are investigation leads, not proof.
