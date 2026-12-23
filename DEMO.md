@@ -17,7 +17,9 @@ Honest validators: median_l1 ~0.29, score <0.2, unflagged.
 ## 1:30–2:30 Prove it
 `python3 sentinel.py eval 42 1 2 3 4 5 6 7` then
 `python3 sentinel.py eval summary 50` and `python3 tests/test_sentinel.py`
-(7 passed). 50 seeds: precision 1.00, recall 1.00, sybil 50/50.
+(22 passed). 50 seeds: precision 1.00, recall 1.00, sybil 50/50.
+`python3 sentinel.py attacks 20`: six attack kinds caught 20/20 each,
+0 honest false flags. `--html` report + `convert` exporter shown.
 
 ## 2:30–3:20 Sybil + cartel + honest limits
 Cluster m0+sybil0–3 with min_pair_cosine evidence; top excess
@@ -29,3 +31,9 @@ support tolerance cut extra clusters 33 -> 2 over 50 seeds.
 Subnet owners audit epoch exports before dividends compound;
 validators self-audit to prove independent evaluation. Pure stdlib,
 JSON in / JSON evidence out. github.com/954095677/weightcopy-sentinel
+
+## 90-second cut (partner consensus round-2; keep 3-5 min version as official)
+0:00-0:10 Problem one-liner + flagged result screenshot.
+0:10-0:40 One command: `python3 sentinel.py attacks 20` + `stress 20` — six attacks 20/20, stress false flags 0/240.
+0:40-1:10 Temporal evidence: lag wins vs current, drift gate, FDR q-value in JSON; anomaly != proof.
+1:10-1:30 HTML report + honest limits + who uses it. Close.

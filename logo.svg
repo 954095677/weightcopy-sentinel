@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="WeightCopy Sentinel logo">
+  <rect width="512" height="512" rx="96" fill="#0b1220"/>
+  <!-- shield -->
+  <path d="M256 56 L400 108 V240 C400 340 340 416 256 456 C172 416 112 340 112 240 V108 Z"
+        fill="none" stroke="#2dd4bf" stroke-width="20" stroke-linejoin="round"/>
+  <!-- weight bars: honest dispersion vs copied flat line -->
+  <g stroke-linecap="round" stroke-width="26">
+    <line x1="176" y1="320" x2="176" y2="216" stroke="#64748b"/>
+    <line x1="232" y1="320" x2="232" y2="160" stroke="#94a3b8"/>
+    <line x1="288" y1="320" x2="288" y2="248" stroke="#64748b"/>
+    <line x1="344" y1="320" x2="344" y2="184" stroke="#94a3b8"/>
+  </g>
+  <!-- consensus line the copier hugs -->
+  <polyline points="150,206 232,150 288,238 370,174" fill="none"
+            stroke="#f59e0b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="372" r="16" fill="#2dd4bf"/>
+</svg>
